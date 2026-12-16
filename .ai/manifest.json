@@ -1,0 +1,32 @@
+{
+  "core": "1c07d9b",
+  "stacks": [
+    "springboot",
+    "react"
+  ],
+  "skills": [
+    "springboot",
+    "react-ui-patterns",
+    "ui-accessibility",
+    "frontend-design-aesthetics",
+    "design-for-ai",
+    "impeccable",
+    "foreman",
+    "tdd",
+    "code-commenting",
+    "verification-before-completion"
+  ],
+  "agents": [
+    "code-reviewer"
+  ],
+  "mcp": [],
+  "hooks": {
+    "pre-commit": [
+      "secret-scan"
+    ]
+  },
+  "budget": {
+    "always_on_tokens": 2000
+  },
+  "context_mode": "shared"
+}
