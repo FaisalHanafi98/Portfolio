@@ -1,0 +1,84 @@
+{
+  "success": true,
+  "data": {
+    "id": 5,
+    "slug": "baiti",
+    "title": "BAiTI — Multi-Tenant Neighbourhood Operations, Procurement & Policy Platform",
+    "shortDescription": "A multi-tenant property workspace for Malaysian neighbourhoods with database-enforced isolation.",
+    "fullDescription": "BAiTI is a modular Spring Boot and React platform for neighbourhood operations. The locally verified scope includes the authentication shell and property workflows for blocks and units. Procurement, reserve planning and policy assistance are future work.",
+    "problemStatement": "Neighbourhood committees need a shared place for property records with a clear boundary between communities.",
+    "solution": "Built tenant-scoped property workflows backed by PostgreSQL row-level security, with separately privileged migration and runtime roles.",
+    "featured": true,
+    "period": "2026 – Present",
+    "githubUrl": null,
+    "liveUrl": null,
+    "technologies": [
+      {
+        "id": 7,
+        "name": "TypeScript",
+        "iconUrl": null
+      },
+      {
+        "id": 16,
+        "name": "Flyway",
+        "iconUrl": null
+      },
+      {
+        "id": 10,
+        "name": "PostgreSQL",
+        "iconUrl": null
+      },
+      {
+        "id": 9,
+        "name": "Java",
+        "iconUrl": null
+      },
+      {
+        "id": 14,
+        "name": "Vite",
+        "iconUrl": null
+      },
+      {
+        "id": 6,
+        "name": "React",
+        "iconUrl": null
+      },
+      {
+        "id": 8,
+        "name": "Spring Boot",
+        "iconUrl": null
+      }
+    ],
+    "images": [],
+    "architectureDecisions": [
+      "Shared-schema tenancy combines application tenant context with PostgreSQL FORCE ROW LEVEL SECURITY.",
+      "Flyway owns schema changes through a separate migration role. The runtime connection pool uses a restricted role.",
+      "Tenant-aware connection handling manages context on pooled connections. Native PostgreSQL tests exercise property APIs and isolation."
+    ],
+    "techStack": {
+      "Backend": [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security",
+        "Hibernate"
+      ],
+      "Data": [
+        "PostgreSQL 16",
+        "Row-level security",
+        "Flyway"
+      ],
+      "Frontend": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "OpenAPI client"
+      ]
+    },
+    "challenges": [
+      "Fail closed when tenant context is missing and prevent context reuse across pooled connections.",
+      "Keep property screens and access rules aligned across admin and tenant workflows."
+    ],
+    "costJustification": "Local PostgreSQL and browser checks verify the property workspace. The shared-schema design keeps deployment and schema migration simpler for a small team."
+  },
+  "timestamp": "2026-12-16T05:48:30.677004800Z"
+}

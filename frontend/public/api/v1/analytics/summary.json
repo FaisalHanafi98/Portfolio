@@ -1,0 +1,67 @@
+{
+  "success": true,
+  "data": {
+    "generatedAt": "2026-12-16T05:48:30.591172900Z",
+    "lastRecordedAt": null,
+    "windowDays": 30,
+    "rawRetentionDays": 30,
+    "aggregateRetentionMonths": 12,
+    "minTopicCellCount": 5,
+    "totalEvents": 0,
+    "projectFunnel": [
+      {
+        "projectSlug": "creams",
+        "caseStudyOpens": 0,
+        "meaningfulReads": 0,
+        "conversionRatePercent": null,
+        "depth25Count": 0,
+        "depth50Count": 0,
+        "depth75Count": 0,
+        "depth100Count": 0
+      },
+      {
+        "projectSlug": "sen2nal",
+        "caseStudyOpens": 0,
+        "meaningfulReads": 0,
+        "conversionRatePercent": null,
+        "depth25Count": 0,
+        "depth50Count": 0,
+        "depth75Count": 0,
+        "depth100Count": 0
+      },
+      {
+        "projectSlug": "baiti",
+        "caseStudyOpens": 0,
+        "meaningfulReads": 0,
+        "conversionRatePercent": null,
+        "depth25Count": 0,
+        "depth50Count": 0,
+        "depth75Count": 0,
+        "depth100Count": 0
+      },
+      {
+        "projectSlug": "auto-recruit",
+        "caseStudyOpens": 0,
+        "meaningfulReads": 0,
+        "conversionRatePercent": null,
+        "depth25Count": 0,
+        "depth50Count": 0,
+        "depth75Count": 0,
+        "depth100Count": 0
+      },
+      {
+        "projectSlug": "ringgitsense",
+        "caseStudyOpens": 0,
+        "meaningfulReads": 0,
+        "conversionRatePercent": null,
+        "depth25Count": 0,
+        "depth50Count": 0,
+        "depth75Count": 0,
+        "depth100Count": 0
+      }
+    ],
+    "topics": [],
+    "suppressedTopicCellCount": 0
+  },
+  "timestamp": "2026-12-16T05:48:30.594965700Z"
+}

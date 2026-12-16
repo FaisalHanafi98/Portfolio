@@ -1,0 +1,97 @@
+{
+  "success": true,
+  "data": {
+    "id": 2,
+    "slug": "ringgitsense",
+    "title": "RinggitSense — Malaysian Personal Finance, Statement Parser & Scenario Planner",
+    "shortDescription": "Helps Malaysians turn raw bank and e-wallet statements into a clear view of their real spending, hidden BNPL/informal debt, and monthly savings scenarios — without manual expense logging or hallucinated math.",
+    "fullDescription": "RinggitSense ('Sedar duit, sedar diri') is a personal finance platform built specifically for how Malaysians actually spend and borrow. Instead of forcing users to type every expense by hand, it parses local bank CSV/PDF statements, normalizes messy merchant names (DuitNow, Touch 'n Go, Grab, tolls), separates formal loans from BNPL and informal 'hutang', and lets users test realistic monthly budget and savings scenarios.",
+    "problemStatement": "Global budgeting apps don't understand Malaysian bank statement formats or local spending habits — where money is split across Maybank/CIMB accounts, e-wallets, SPayLater/Atome BNPL plans, and informal family transfers. Meanwhile, generic AI finance tools often invent numbers or give unsafe advice.",
+    "solution": "Built a FastAPI and React platform that combines deterministic statement parsing and duplicate detection with a 6-stage AI workflow and an interactive Financial Goals & Scenario Planner. Every calculation uses exact decimal math, ambiguous transfers ask for user confirmation instead of guessing, and all outputs carry explicit financial disclaimers.",
+    "featured": false,
+    "period": "2025 – 2026",
+    "githubUrl": "https://github.com/FaisalHanafi98/RinggitSense",
+    "liveUrl": null,
+    "technologies": [
+      {
+        "id": 7,
+        "name": "TypeScript",
+        "iconUrl": null
+      },
+      {
+        "id": 10,
+        "name": "PostgreSQL",
+        "iconUrl": null
+      },
+      {
+        "id": 6,
+        "name": "React",
+        "iconUrl": null
+      },
+      {
+        "id": 11,
+        "name": "Python",
+        "iconUrl": null
+      },
+      {
+        "id": 12,
+        "name": "FastAPI",
+        "iconUrl": null
+      },
+      {
+        "id": 23,
+        "name": "Claude AI",
+        "iconUrl": null
+      },
+      {
+        "id": 19,
+        "name": "Redis",
+        "iconUrl": null
+      }
+    ],
+    "images": [
+      {
+        "url": "/images/ringgitsense.png",
+        "altText": "RinggitSense Malaysian personal finance dashboard",
+        "displayOrder": 1
+      }
+    ],
+    "architectureDecisions": [
+      "Three-tier Malaysian debt model distinguishing Formal Loans (banks/PTPTN), BNPL instalments (SPayLater/Atome), and Informal Hutang (person-to-person transfers)",
+      "Extensible bank statement parser registry (Maybank, CIMB) with credit-safe SHA fingerprint deduplication so legitimate repeat purchases aren't dropped as duplicates",
+      "Financial Goals & Scenario Planner, Merchant Normaliser, and Tax-Relief Receipt Vault modules using exact-money arithmetic and deterministic query routing",
+      "Bounded 6-agent Claude architecture with Pydantic output contracts, confidence scores (0.0–1.0), and [NEEDS INPUT] abstention when statement evidence is ambiguous"
+    ],
+    "techStack": {
+      "AI & Domain Logic": [
+        "Claude Sonnet 4 (6-Agent Design)",
+        "Malaysian Statement Parsers",
+        "Exact-Decimal Scenario Engine"
+      ],
+      "Frontend": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "TanStack Query"
+      ],
+      "Data & Verification": [
+        "PostgreSQL 15 + pgvector",
+        "Alembic",
+        "Pytest Contract & Golden Dataset Suite"
+      ],
+      "Backend": [
+        "Python 3.11",
+        "FastAPI (Async)",
+        "SQLAlchemy 2.0",
+        "Pydantic v2"
+      ]
+    },
+    "challenges": [
+      "Normalizing cryptic Malaysian bank statement descriptions and inconsistent debit/credit sign conventions across different local banks",
+      "Distinguishing a genuine duplicate upload from two identical RM transactions (or a same-day refund) on the same date",
+      "Ensuring AI agents never hallucinate balances or skip required Malaysian financial disclaimers by keeping math deterministic"
+    ],
+    "costJustification": "Business Result: Eliminates hours of manual expense entry, surfaces hidden BNPL and informal debt obligations clearly, and gives users trustworthy, verifiable monthly savings projections."
+  },
+  "timestamp": "2026-12-16T05:48:30.716107200Z"
+}

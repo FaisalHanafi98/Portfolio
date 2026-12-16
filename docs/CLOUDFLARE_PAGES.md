@@ -1,0 +1,57 @@
+# Cloudflare Pages deployment
+
+The site is hosted for free on Cloudflare Pages as a static Vite build. The Spring
+Boot backend is not run in production; the read-only content it seeds is snapshotted
+into `frontend/public/api/v1/` and served as static JSON.
+
+## How the static API works
+
+- `npm run build` sets Vite's production mode, so `frontend/src/api/client.ts`
+  requests `/api/v1/<path>.json` instead of `/api/v1/<path>` (`VITE_STATIC_DATA`
+  defaults to on in production; set it to `false` to use a live backend).
+- `frontend/public/_redirects` sends every unknown route to `/index.html` so React
+  Router deep links such as `/projects/creams` work on refresh.
+- `frontend/public/_headers` adds basic security and cache headers.
+- `frontend/scripts/snapshot-api.mjs` regenerates the JSON snapshots from the local
+  dev backend.
+
+## Regenerating the snapshots
+
+When project, skill or experience content changes, start the local backend and run
+the snapshot script before committing:
+
+```powershell
+# terminal 1 (backend, Java 21, port 8081)
+cd backend
+.\gradlew.bat bootRun
+
+# terminal 2 (snapshot into frontend/public/api/v1)
+cd frontend
+npm run snapshot:api
+npm run test
+npm run build
+```
+
+`STATUS_GITHUB_ENABLED=false` can be set before starting the backend to avoid live
+GitHub polling while generating the snapshot. The status page labels the result as a
+build-time snapshot (`revision: static-snapshot`).
+
+## Cloudflare Pages project settings
+
+- Repository: `FaisalHanafi98/Portfolio`
+- Production branch: `main`
+- Root directory: `frontend`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Environment variable: `NODE_VERSION=20`
+
+Then add `faisalhanafi.com` and `www.faisalhanafi.com` under the Pages project's
+**Custom domains**. Cloudflare creates the DNS records and certificate automatically
+once the domain is active on Cloudflare's nameservers.
+
+## Known limits of the static host
+
+- `POST /api/v1/analytics/events` is not available; the client tracker ignores the
+  failure and the `/analytics` page shows the zero-event snapshot.
+- `/status` shows the snapshot captured at build time; live uptime, request latency
+  and GitHub polling are inactive.

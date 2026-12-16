@@ -1,0 +1,91 @@
+{
+  "success": true,
+  "data": {
+    "id": 4,
+    "slug": "sen2nal",
+    "title": "Sen2Nal — Market Sentiment Research Journal & Signal Replay Platform",
+    "shortDescription": "A market-research pipeline that records stage outcomes and freezes time-bounded evidence for reproducible research.",
+    "fullDescription": "Sen2Nal uses a staged Python pipeline for market inputs, sentiment, calendar features and experiments. Its tested replay contract freezes eligible source versions at 08:00 New York time. Live replay publication and provider validation remain open. Research only. Not financial advice.",
+    "problemStatement": "Financial news and calendar signals can conflict. Research needs to identify what evidence was available at the decision cutoff.",
+    "solution": "Built a staged research pipeline with typed write contracts, run-correlated status and frozen SHA-256 input manifests. Verified VADER scoring with local fixtures.",
+    "featured": true,
+    "period": "2025 – 2026",
+    "githubUrl": "https://github.com/FaisalHanafi98/Sen2Nal",
+    "liveUrl": null,
+    "technologies": [
+      {
+        "id": 12,
+        "name": "FastAPI",
+        "iconUrl": null
+      },
+      {
+        "id": 7,
+        "name": "TypeScript",
+        "iconUrl": null
+      },
+      {
+        "id": 11,
+        "name": "Python",
+        "iconUrl": null
+      },
+      {
+        "id": 6,
+        "name": "React",
+        "iconUrl": null
+      },
+      {
+        "id": 17,
+        "name": "VADER",
+        "iconUrl": null
+      },
+      {
+        "id": 10,
+        "name": "PostgreSQL",
+        "iconUrl": null
+      },
+      {
+        "id": 18,
+        "name": "FinBERT",
+        "iconUrl": null
+      }
+    ],
+    "images": [
+      {
+        "url": "/images/sen2nal.png",
+        "altText": "Sen2Nal NightOps Terminal dashboard",
+        "displayOrder": 1
+      }
+    ],
+    "architectureDecisions": [
+      "Reject late or ambiguous revisions at the 08:00 America/New_York cutoff and hash the eligible manifest for replay.",
+      "Correlate stage results with a saved run ID and roll back pending writes on failure. Earlier committed stages retain their records.",
+      "Keep VADER verification separate from the FinBERT runtime and model-rights gate. Use a chronological evaluation design for later experiments."
+    ],
+    "techStack": {
+      "Pipeline & API": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "SQLAlchemy"
+      ],
+      "Frontend & verification": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Pytest"
+      ],
+      "Storage & research": [
+        "PostgreSQL",
+        "SHA-256 manifests",
+        "VADER",
+        "FinBERT integration"
+      ]
+    },
+    "challenges": [
+      "Exclude information unavailable at the cutoff and preserve the version actually selected.",
+      "Keep empty, partial, failed and withheld research states distinct."
+    ],
+    "costJustification": "The offline work makes the evidence cutoff and run status inspectable. Live replay and model quality require separate verification."
+  },
+  "timestamp": "2026-12-16T05:48:30.657031900Z"
+}

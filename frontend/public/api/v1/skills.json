@@ -1,0 +1,192 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "Data Engineering, ETL & BI",
+      "skills": [
+        {
+          "id": 1,
+          "name": "Python & R (Data Wrangling / ETL)",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 2,
+          "name": "SQL (PostgreSQL / MySQL)",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 3,
+          "name": "Power BI (Power Query M & DAX)",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 4,
+          "name": "Regex & Multi-Template Profiling",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 5,
+          "name": "Migration Reconciliation & QA/QC",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 6,
+          "name": "Excel / VBA7 & Win32 Automation",
+          "proficiency": 85,
+          "iconUrl": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Full-Stack & Enterprise Software",
+      "skills": [
+        {
+          "id": 7,
+          "name": "React & TypeScript",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 8,
+          "name": "SharePoint Framework (SPFx) & Fluent UI",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 9,
+          "name": "PHP & Laravel (Blade / Eloquent)",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 10,
+          "name": "Python FastAPI & Pydantic",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 11,
+          "name": "Java 21 & Spring Boot",
+          "proficiency": 80,
+          "iconUrl": null
+        },
+        {
+          "id": 12,
+          "name": "REST APIs & OpenAPI Contracts",
+          "proficiency": 85,
+          "iconUrl": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Applied AI & Decision Systems",
+      "skills": [
+        {
+          "id": 13,
+          "name": "Multi-Agent LLM Workflows (Claude API)",
+          "proficiency": 80,
+          "iconUrl": null
+        },
+        {
+          "id": 14,
+          "name": "Financial NLP (FinBERT & VADER)",
+          "proficiency": 80,
+          "iconUrl": null
+        },
+        {
+          "id": 15,
+          "name": "XGBoost & Walk-Forward Validation",
+          "proficiency": 75,
+          "iconUrl": null
+        },
+        {
+          "id": 16,
+          "name": "Deterministic Guardrails & Schema Validation",
+          "proficiency": 85,
+          "iconUrl": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Architecture, Security & Verification",
+      "skills": [
+        {
+          "id": 17,
+          "name": "Multi-Tenant Isolation & PostgreSQL RLS",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 18,
+          "name": "Role-Based Access Control (RBAC)",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 19,
+          "name": "Automated Testing (Pytest, PHPUnit, JUnit, Playwright)",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 20,
+          "name": "Flyway & Alembic Schema Migrations",
+          "proficiency": 80,
+          "iconUrl": null
+        },
+        {
+          "id": 21,
+          "name": "Git, CI/CD (GitHub Actions) & Docker",
+          "proficiency": 80,
+          "iconUrl": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Industrial Systems, Hardware & Cloud",
+      "skills": [
+        {
+          "id": 22,
+          "name": "Equipment-Data Integration (SECS/GEM Context)",
+          "proficiency": 75,
+          "iconUrl": null
+        },
+        {
+          "id": 23,
+          "name": "Custom PC & NAS Builds (10+ ATX / mATX / Mini-ITX)",
+          "proficiency": 90,
+          "iconUrl": null
+        },
+        {
+          "id": 24,
+          "name": "Workstation Diagnostics, Repair & WSL/Linux",
+          "proficiency": 90,
+          "iconUrl": null
+        },
+        {
+          "id": 25,
+          "name": "Microsoft 365, Power Automate & SharePoint Online",
+          "proficiency": 85,
+          "iconUrl": null
+        },
+        {
+          "id": 26,
+          "name": "AWS & Azure Cloud Fundamentals",
+          "proficiency": 80,
+          "iconUrl": null
+        }
+      ]
+    }
+  ],
+  "timestamp": "2026-12-16T05:48:30.597236300Z"
+}

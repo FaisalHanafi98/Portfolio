@@ -1,0 +1,80 @@
+{
+  "success": true,
+  "data": {
+    "id": 3,
+    "slug": "creams",
+    "title": "CREAMS — Community Rehabilitation Centre Operations & Funding Platform",
+    "shortDescription": "Centre-scoped software for attendance, rehabilitation operations and document handling at Malaysian community rehabilitation centres.",
+    "fullDescription": "CREAMS started as a final-year project to consolidate rehabilitation-centre workflows. Its architecture separates staff responsibilities and constrains centre-owned data through Eloquent scopes and route-level authorisation.",
+    "problemStatement": "Centre staff need structured attendance, operations and reporting while handling sensitive records across locations.",
+    "solution": "Built a Laravel application with role-scoped workflows, central centre filtering, relationship scopes for asset records and private document handling.",
+    "featured": true,
+    "period": "2024 – 2026",
+    "githubUrl": "https://github.com/FaisalHanafi98/CREAMS",
+    "liveUrl": null,
+    "technologies": [
+      {
+        "id": 4,
+        "name": "JavaScript",
+        "iconUrl": null
+      },
+      {
+        "id": 2,
+        "name": "PHP",
+        "iconUrl": null
+      },
+      {
+        "id": 5,
+        "name": "Bootstrap",
+        "iconUrl": null
+      },
+      {
+        "id": 1,
+        "name": "Laravel",
+        "iconUrl": null
+      },
+      {
+        "id": 3,
+        "name": "MySQL",
+        "iconUrl": null
+      }
+    ],
+    "images": [
+      {
+        "url": "/images/creams.png",
+        "altText": "CREAMS dashboard showing rehabilitation centre overview",
+        "displayOrder": 1
+      }
+    ],
+    "architectureDecisions": [
+      "Eloquent CentreScope filters centre-owned records and relationship scopes apply centre ownership to child asset records.",
+      "Role checks distinguish ordinary centre access from documented administrator and background execution paths.",
+      "Private document routes restrict access to sensitive PDF records, with automated checks for centre and role boundaries."
+    ],
+    "techStack": {
+      "Backend": [
+        "Laravel 12",
+        "PHP",
+        "Eloquent ORM",
+        "Session authentication"
+      ],
+      "Frontend": [
+        "Blade",
+        "Bootstrap 5",
+        "JavaScript",
+        "Vite"
+      ],
+      "Data & verification": [
+        "MySQL",
+        "PHPUnit",
+        "Playwright"
+      ]
+    },
+    "challenges": [
+      "Define centre ownership for both direct records and child records that inherit access.",
+      "Separate scoped staff workflows from the documented global administrator and system paths."
+    ],
+    "costJustification": "The project demonstrates how centre-specific authorisation and structured workflows support usable, auditable rehabilitation operations."
+  },
+  "timestamp": "2026-12-16T05:48:30.639612400Z"
+}

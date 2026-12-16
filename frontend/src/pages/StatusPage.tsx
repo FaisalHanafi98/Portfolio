@@ -6,6 +6,8 @@ import { useStatus } from '../api/hooks';
 import { pageTransition } from '../lib/animations';
 import type { GitHubStatus, GitHubSyncStatus, StatusSnapshot } from '../types';
 
+const STATIC_EXPORT = import.meta.env.PROD && import.meta.env.VITE_STATIC_DATA !== 'false';
+
 function formatUptime(totalSeconds: number): string {
   const days = Math.floor(totalSeconds / 86_400);
   const hours = Math.floor((totalSeconds % 86_400) / 3600);
@@ -564,13 +566,27 @@ export default function StatusPage() {
             System Status
           </h1>
           <p className="text-charcoal-light max-w-3xl leading-relaxed">
-            Live read-only snapshot from{' '}
-            <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-cream-dark border border-cream-darker text-charcoal">
-              GET /api/v1/status
-            </code>
-            . Reports JVM process uptime, bounded database connectivity, cached GitHub workflow
-            and commit sync, active build revision, and rolling 5-minute API latency percentiles
-            while Actuator and Prometheus endpoints stay private.
+            {STATIC_EXPORT ? (
+              <>
+                Build-time snapshot of{' '}
+                <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-cream-dark border border-cream-darker text-charcoal">
+                  GET /api/v1/status
+                </code>{' '}
+                taken when this static site was generated. Live JVM uptime, request
+                metrics and GitHub polling are inactive on the static host; the figures
+                below reflect the moment of the snapshot.
+              </>
+            ) : (
+              <>
+                Live read-only snapshot from{' '}
+                <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-cream-dark border border-cream-darker text-charcoal">
+                  GET /api/v1/status
+                </code>
+                . Reports JVM process uptime, bounded database connectivity, cached GitHub workflow
+                and commit sync, active build revision, and rolling 5-minute API latency percentiles
+                while Actuator and Prometheus endpoints stay private.
+              </>
+            )}
           </p>
         </header>
 

@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "company": "ASE Electronics (M) Sdn. Bhd.",
+      "role": "Automation Engineer Trainee (Industrial OJT — Test Operations)",
+      "location": "Bayan Lepas, Penang",
+      "startDate": "2026-07-27",
+      "endDate": "2026-10-14",
+      "description": "Built zero-additional-dependency reporting automations, reconciled physical-to-digital tester inventories, and supported equipment-data integration on restricted semiconductor cleanroom workstations.",
+      "highlights": [
+        "Automated legacy query client (FwQuery.exe / Bei Bei) extraction using installed Excel, 64-bit VBA7, and native Win32 APIs — cutting T650* remnant buffer reporting time by an estimated 88.5% (~45 min manual work to ~28 sec in trial comparisons) and reducing navigation from 35+ keystrokes to 6",
+        "Engineered multi-source Overview reporting (Daily WIP, Finished Goods, Test Front End) stamping ~120 binning rows in under 15 seconds, and redesigned 4-shift output tracking separating Wafer Sort and Final Test plans",
+        "Reconciled physical and spreadsheet records across 400+ semiconductor electrical testers (Advantest, Chroma, Teradyne), resolving duplicate entries and shared-customer allocations",
+        "Contributed to SECS/GEM-related integration connecting legacy software with newer testers and handlers to support sensor-derived production output, operating state, and downtime tracking"
+      ]
+    },
+    {
+      "id": 2,
+      "company": "Accenture Technology Malaysia",
+      "role": "Software Engineer Associate / Packaged App Development Associate (CL12)",
+      "location": "Kuala Lumpur, Malaysia",
+      "startDate": "2025-03-01",
+      "endDate": "2026-02-28",
+      "description": "Delivered enterprise workflow software and internal Business Intelligence reporting, bridging full-stack React/TypeScript/SPFx application engineering with Power BI analytics.",
+      "highlights": [
+        "Collaborated on refactoring a monolithic enterprise recruitment application into 50+ modular React/TypeScript components and 10 service modules (~77% main-component size reduction), cutting page load time by 68% and dashboard calculation time from 500 ms to 5 ms",
+        "Designed server-side pagination, column indexing, and progressive loading to handle 20,000+ candidate records within SharePoint Online's 5,000-item threshold",
+        "Implemented a 6-role, 23-permission RBAC engine, 20+ validation rules (duplicate checks, anti-poaching, 6-month retry enforcement), Power Automate flows, and RFC 5545 .ics interview scheduling",
+        "Built internal delivery-centre Business Intelligence dashboards using Power BI, Power Query (M), and DAX to consolidate multi-sheet Excel trackers into stakeholder KPI views"
+      ]
+    },
+    {
+      "id": 3,
+      "company": "AEM Enersol Sdn. Bhd.",
+      "role": "Data Analyst Intern (Petroleum Engineering & Data Solutions)",
+      "location": "Kuala Lumpur, Malaysia",
+      "startDate": "2023-08-01",
+      "endDate": "2024-02-02",
+      "description": "Executed industrial data extraction, multi-template profiling, formatting-aware transformation, and before-and-after migration reconciliation for petroleum engineering engagements.",
+      "highlights": [
+        "Contributed to a Halliburton risk-assessment ETL engagement: profiled a 5,687-sheet Excel corpus, selected 697 relevant reports across 43 distinct templates, and standardized output into a 37-column dataframe using R, Python, and regex — helping the team deliver two weeks ahead of schedule",
+        "Implemented formatting-aware extraction to detect and exclude superseded strikethrough text, followed by field-level QA/QC and anomaly inspection",
+        "Onboarded wellbore auxiliary schematics into WORA 7 (DROID 2.0 / WEQR) for pre-UAT validation, reconciled before-and-after database migration datasets, and supported EnQuest well-barrier and workover Master Production Mapping (MPM)"
+      ]
+    },
+    {
+      "id": 4,
+      "company": "International Islamic University Malaysia (IIUM)",
+      "role": "BSc (Hons) in Computer Science — Data Science & Computational Intelligence",
+      "location": "Kuala Lumpur, Malaysia",
+      "startDate": "2020-09-01",
+      "endDate": "2024-03-13",
+      "description": "Built a strong foundation in data science, statistical analysis, machine learning, and software engineering, culminating in the CREAMS rehabilitation management system.",
+      "highlights": [
+        "Specialized in Data Science and Computational Intelligence with coursework across Machine Learning, Natural Language Processing, Big Data Analysis, Databases, and Software Engineering",
+        "Originated CREAMS (Community Rehabilitation Management System) as a Final Year Project to digitize operations for Malaysian PDK rehabilitation centres",
+        "Combined academic data-modeling rigor with practical full-stack application development"
+      ]
+    }
+  ],
+  "timestamp": "2026-12-16T05:48:30.596214400Z"
+}

@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 3,
+      "slug": "creams",
+      "title": "CREAMS — Community Rehabilitation Centre Operations & Funding Platform",
+      "shortDescription": "Centre-scoped software for attendance, rehabilitation operations and document handling at Malaysian community rehabilitation centres.",
+      "technologies": [
+        "Bootstrap",
+        "JavaScript",
+        "Laravel",
+        "MySQL",
+        "PHP"
+      ],
+      "featured": true,
+      "period": "2024 – 2026"
+    },
+    {
+      "id": 4,
+      "slug": "sen2nal",
+      "title": "Sen2Nal — Market Sentiment Research Journal & Signal Replay Platform",
+      "shortDescription": "A market-research pipeline that records stage outcomes and freezes time-bounded evidence for reproducible research.",
+      "technologies": [
+        "FastAPI",
+        "FinBERT",
+        "PostgreSQL",
+        "Python",
+        "React",
+        "TypeScript",
+        "VADER"
+      ],
+      "featured": true,
+      "period": "2025 – 2026"
+    },
+    {
+      "id": 5,
+      "slug": "baiti",
+      "title": "BAiTI — Multi-Tenant Neighbourhood Operations, Procurement & Policy Platform",
+      "shortDescription": "A multi-tenant property workspace for Malaysian neighbourhoods with database-enforced isolation.",
+      "technologies": [
+        "Flyway",
+        "Java",
+        "PostgreSQL",
+        "React",
+        "Spring Boot",
+        "TypeScript",
+        "Vite"
+      ],
+      "featured": true,
+      "period": "2026 – Present"
+    },
+    {
+      "id": 1,
+      "slug": "auto-recruit",
+      "title": "Auto-Recruit — Enterprise Recruitment & Approval Automation",
+      "shortDescription": "Replaced disconnected Excel trackers and email chains at Accenture Malaysia with a centralized recruitment workflow application — helping recruiters, supervisors, and hiring managers track 20,000+ candidate records without losing applicants between handoffs.",
+      "technologies": [
+        "Fluent UI",
+        "React",
+        "SPFx",
+        "SharePoint",
+        "TypeScript"
+      ],
+      "featured": false,
+      "period": "Mar 2025 – Feb 2026"
+    },
+    {
+      "id": 2,
+      "slug": "ringgitsense",
+      "title": "RinggitSense — Malaysian Personal Finance, Statement Parser & Scenario Planner",
+      "shortDescription": "Helps Malaysians turn raw bank and e-wallet statements into a clear view of their real spending, hidden BNPL/informal debt, and monthly savings scenarios — without manual expense logging or hallucinated math.",
+      "technologies": [
+        "Claude AI",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "React",
+        "Redis",
+        "TypeScript"
+      ],
+      "featured": false,
+      "period": "2025 – 2026"
+    }
+  ],
+  "timestamp": "2026-12-16T05:48:30.605838Z"
+}

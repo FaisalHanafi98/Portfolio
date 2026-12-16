@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "slug": "auto-recruit",
+    "title": "Auto-Recruit — Enterprise Recruitment & Approval Automation",
+    "shortDescription": "Replaced disconnected Excel trackers and email chains at Accenture Malaysia with a centralized recruitment workflow application — helping recruiters, supervisors, and hiring managers track 20,000+ candidate records without losing applicants between handoffs.",
+    "fullDescription": "Auto-Recruit is an enterprise recruitment pipeline and Service Number (SN) management application built inside Microsoft SharePoint Online at Accenture Technology Malaysia. Instead of temporary recruiters, supervisors, and hiring managers passing spreadsheets back and forth over email, everyone works from a single role-controlled workspace with automated status tracking, interview scheduling, and weekly reporting.",
+    "problemStatement": "Recruiters and hiring managers were tracking hundreds of open roles across separate Excel files and email threads. Candidates fell through the cracks during supervisor handoffs, duplicate or restricted submissions weren't caught early, and preparing weekly pipeline reports took hours of manual spreadsheet cleanup.",
+    "solution": "Designed and refactored the SharePoint application into a fast, role-based workspace for 6 user roles (Recruiter, Supervisor, Hiring Manager, Resource Manager, Admin, Viewer). Built automated checks for duplicate candidates, client anti-poaching rules, and 6-month retry windows, alongside one-click calendar invites and automated Friday pipeline reports.",
+    "featured": false,
+    "period": "Mar 2025 – Feb 2026",
+    "githubUrl": null,
+    "liveUrl": null,
+    "technologies": [
+      {
+        "id": 7,
+        "name": "TypeScript",
+        "iconUrl": null
+      },
+      {
+        "id": 6,
+        "name": "React",
+        "iconUrl": null
+      },
+      {
+        "id": 21,
+        "name": "SharePoint",
+        "iconUrl": null
+      },
+      {
+        "id": 22,
+        "name": "Fluent UI",
+        "iconUrl": null
+      },
+      {
+        "id": 20,
+        "name": "SPFx",
+        "iconUrl": null
+      }
+    ],
+    "images": [
+      {
+        "url": "https://placeholder.com/auto-recruit-list.png",
+        "altText": "Auto-Recruit candidate pipeline in SharePoint",
+        "displayOrder": 1
+      }
+    ],
+    "architectureDecisions": [
+      "Collaborated on refactoring a monolithic 2,520-line React component into 50+ modular components and 10 service modules (~77% main-component reduction)",
+      "Split global state into dedicated Auth, Data, and UI contexts with memoized selectors, cutting dashboard calculation time from 500ms to 5ms",
+      "Engineered server-side pagination ($top, $skiptoken), 7 indexed columns, and progressive 100-row loading to handle 20,000+ records within SharePoint's 5,000-item threshold",
+      "Enforced 23 granular RBAC permissions and 20+ business validation rules (duplicate email detection, client anti-poaching, 6-month cooling period)"
+    ],
+    "techStack": {
+      "Architecture": [
+        "3 Context Providers (Auth, Data, UI)",
+        "10 Service Modules",
+        "5 Custom Hooks"
+      ],
+      "Enterprise Integration": [
+        "SharePoint Lists",
+        "Power Automate",
+        "Outlook RFC 5545 .ics Calendar",
+        "Excel/CSV Export"
+      ],
+      "Frontend": [
+        "SPFx 1.21.1",
+        "React 17",
+        "TypeScript 5.3 (Strict Mode)",
+        "Fluent UI"
+      ]
+    },
+    "challenges": [
+      "Keeping search and filtering responsive across 20,000+ candidate records despite SharePoint Online's strict 5,000-item view threshold",
+      "Eliminating full-tree React re-renders that slowed down daily recruiter data entry — achieving 68% faster page loads",
+      "Translating complex enterprise hiring rules (multi-stage supervisor-to-HM approvals and anti-poaching checks) into clear, foolproof form validation"
+    ],
+    "costJustification": "Business Result: Cut page load times by 68%, eliminated manual weekly spreadsheet merging, prevented lost candidates across handoffs, and ran at zero extra infrastructure cost using existing Microsoft 365 licences."
+  },
+  "timestamp": "2026-12-16T05:48:30.695892900Z"
+}

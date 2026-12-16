@@ -22,7 +22,11 @@ For the project overview, implementation status, and roadmap, see the
 ### Deployment truth
 
 - [GitHub CI](../.github/workflows/ci.yml) verifies the stack.
-- The replacement production deployment is pending. The files under `deploy/`
+- Production is a static Cloudflare Pages deployment of `frontend/dist` on the free
+  plan; see [Cloudflare Pages](CLOUDFLARE_PAGES.md). Read-only API data is
+  snapshotted into `frontend/public/api/v1` by `frontend/scripts/snapshot-api.mjs`
+  and production builds read those `.json` paths by default (`VITE_STATIC_DATA`).
+- The replacement VPS deployment is on hold. The files under `deploy/`
   describe the former Lightsail setup.
 
 ### Backend profile and runtime truth

@@ -128,8 +128,8 @@ npm run test:e2e           # Run Playwright E2E checks (requires running backend
 
 ## Deployment
 
-- **Deployment:** The Lightsail workflow is retired; Compose PostgreSQL/Nginx rehearsal is verified in CI and VPS cutover is KIV. See the [runtime guide](docs/SOURCE_OF_TRUTH.md) and [roadmap](docs/PORTFOLIO_ROADMAP.md).
-- **Frontend:** Static Vite build served by Nginx with `/api/` reverse-proxied to Spring Boot on port `8080`.
+- **Deployment:** Cloudflare Pages serves the static build from `frontend/` on the free plan. Production builds read read-only API snapshots from `frontend/public/api/v1/*.json` (`VITE_STATIC_DATA`, on by default for `npm run build`); set `VITE_STATIC_DATA=false` to target a live Spring Boot API. See the [Cloudflare Pages guide](docs/CLOUDFLARE_PAGES.md). The Lightsail workflow is retired; Compose PostgreSQL/Nginx rehearsal is verified in CI and VPS cutover is on hold.
+- **Frontend:** Static Vite build. Nginx + Spring Boot remain available for local/self-hosted use with `/api/` reverse-proxied to port `8080`.
 - **Operational rule:** Treat `docs/SOURCE_OF_TRUTH.md` as authoritative if this README and executable files ever diverge.
 
 ## Author

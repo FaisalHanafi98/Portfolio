@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "data": {
+    "status": "healthy",
+    "checkedAt": "2026-12-16T05:48:30.591172900Z",
+    "uptimeSeconds": 52,
+    "startedAt": "2026-12-16T05:47:37.831Z",
+    "revision": "static-snapshot",
+    "database": {
+      "status": "up",
+      "latencyMs": 0
+    },
+    "traffic": {
+      "windowSeconds": 300,
+      "requestCount": 12,
+      "minSamples": 20,
+      "p95Status": "insufficient_data",
+      "p95Ms": null
+    },
+    "github": {
+      "status": "unavailable",
+      "repository": "FaisalHanafi98/Portfolio",
+      "lastSyncedAt": null,
+      "snapshotAgeSeconds": null,
+      "cacheTtlSeconds": 900,
+      "nextPollAt": null,
+      "stateReason": "polling_disabled",
+      "workflowRuns": [],
+      "recentCommits": []
+    }
+  },
+  "timestamp": "2026-12-16T05:48:30.592168800Z"
+}
