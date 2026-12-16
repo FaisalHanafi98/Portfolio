@@ -1,11 +1,11 @@
 ﻿import axios, { AxiosError, AxiosInstance, AxiosResponse } from 'axios';
 import type { ApiResponse } from '../types';
 
-// Cloudflare Pages hosts this site as static files, so production builds read the
+// Cloudflare Pages hosts this site as static files, so the static build reads the
 // read-only API snapshots under /api/v1/*.json generated from the Spring Boot seed
-// data (see frontend/public/api/v1). Set VITE_STATIC_DATA=false in the build
-// environment to point production at a live Spring Boot API instead.
-const STATIC_DATA = import.meta.env.PROD && import.meta.env.VITE_STATIC_DATA !== 'false';
+// data (see frontend/public/api/v1). The standard production build keeps using a
+// live Spring Boot API; run npm run build:static for the static export.
+const STATIC_DATA = import.meta.env.VITE_STATIC_DATA === 'true';
 
 const API_BASE_URL = import.meta.env.PROD
   ? '/api/v1'

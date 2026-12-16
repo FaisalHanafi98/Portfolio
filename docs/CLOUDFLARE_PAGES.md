@@ -6,9 +6,10 @@ into `frontend/public/api/v1/` and served as static JSON.
 
 ## How the static API works
 
-- `npm run build` sets Vite's production mode, so `frontend/src/api/client.ts`
-  requests `/api/v1/<path>.json` instead of `/api/v1/<path>` (`VITE_STATIC_DATA`
-  defaults to on in production; set it to `false` to use a live backend).
+- `npm run build:static` loads `.env.static` (`VITE_STATIC_DATA=true`), so
+  `frontend/src/api/client.ts` requests `/api/v1/<path>.json` instead of
+  `/api/v1/<path>`. The standard `npm run build` keeps pointing at a live
+  Spring Boot API for Compose and CI.
 - `frontend/public/_redirects` sends every unknown route to `/index.html` so React
   Router deep links such as `/projects/creams` work on refresh.
 - `frontend/public/_headers` adds basic security and cache headers.
@@ -41,7 +42,7 @@ build-time snapshot (`revision: static-snapshot`).
 - Repository: `FaisalHanafi98/Portfolio`
 - Production branch: `main`
 - Root directory: `frontend`
-- Build command: `npm run build`
+- Build command: `npm run build:static`
 - Build output directory: `dist`
 - Environment variable: `NODE_VERSION=20`
 

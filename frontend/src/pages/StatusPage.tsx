@@ -6,7 +6,7 @@ import { useStatus } from '../api/hooks';
 import { pageTransition } from '../lib/animations';
 import type { GitHubStatus, GitHubSyncStatus, StatusSnapshot } from '../types';
 
-const STATIC_EXPORT = import.meta.env.PROD && import.meta.env.VITE_STATIC_DATA !== 'false';
+const STATIC_EXPORT = import.meta.env.VITE_STATIC_DATA === 'true';
 
 function formatUptime(totalSeconds: number): string {
   const days = Math.floor(totalSeconds / 86_400);
