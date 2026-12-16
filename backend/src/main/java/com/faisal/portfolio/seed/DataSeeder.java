@@ -141,6 +141,15 @@ public class DataSeeder implements CommandLineRunner {
         ));
         baiti.setCostJustification("Local PostgreSQL and browser checks verify the property workspace. The shared-schema design keeps deployment and schema migration simpler for a small team.");
 
+        if (baiti.getImages().isEmpty()) {
+            ProjectImage baitiImg = new ProjectImage();
+            baitiImg.setUrl("/images/baiti.jpg");
+            baitiImg.setAltText("BAiTI residential community workspace");
+            baitiImg.setDisplayOrder(1);
+            baitiImg.setProject(baiti);
+            baiti.getImages().add(baitiImg);
+        }
+
         Project sen2nal = flagship("sen2nal", 2);
         sen2nal.setTitle("Sen2Nal — Market Sentiment Research Journal & Signal Replay Platform");
         sen2nal.setShortDescription("A market-research pipeline that records stage outcomes and freezes time-bounded evidence for reproducible research.");
@@ -240,7 +249,7 @@ public class DataSeeder implements CommandLineRunner {
         autoRecruit.setCostJustification("Business Result: Cut page load times by 68%, eliminated manual weekly spreadsheet merging, prevented lost candidates across handoffs, and ran at zero extra infrastructure cost using existing Microsoft 365 licences.");
 
         ProjectImage arImg = new ProjectImage();
-        arImg.setUrl("https://placeholder.com/auto-recruit-list.png");
+        arImg.setUrl("/images/auto-recruit.jpg");
         arImg.setAltText("Auto-Recruit candidate pipeline in SharePoint");
         arImg.setDisplayOrder(1);
         arImg.setProject(autoRecruit);
