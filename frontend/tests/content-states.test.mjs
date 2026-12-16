@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { after, test } from 'node:test';
 import { AxiosError } from 'axios';
 import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -160,6 +160,17 @@ test('static experience snapshots scrub client and internal names plus retired m
   }
   assert.ok(experience.data.some((entry) => /oilfield-services client/i.test(entry.highlights.join(' '))));
   assert.ok(experience.data.some((entry) => /legacy MES desktop client/i.test(entry.highlights.join(' '))));
+});
+
+test('flagship project screenshots ship locally at the top of the case-study cards', async () => {
+  const { projectImages } = await vite.ssrLoadModule('/src/lib/projectImages.ts');
+  for (const slug of ['creams', 'baiti', 'sen2nal']) {
+    const url = projectImages.get(slug);
+    assert.equal(url, `/images/${slug}.webp`);
+    const file = new URL(`../public${url}`, import.meta.url);
+    assert.ok(existsSync(file), `Expected ${file.pathname}`);
+    assert.ok(statSync(file).size > 5_000, `Expected a real screenshot for ${slug}`);
+  }
 });
 
 test('project detail does not pair a project with another project’s screenshot', () => {
