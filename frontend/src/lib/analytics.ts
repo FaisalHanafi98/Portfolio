@@ -1,3 +1,5 @@
+import { IS_STATIC_DATA } from './runtimeMode';
+
 const EVENT_NAMES = new Set([
   'page_view',
   'case_study_open',
@@ -120,6 +122,7 @@ interface FetchLikeResponse {
 
 export interface AnalyticsTransport {
   isOnline?: () => boolean;
+  isStatic?: () => boolean;
   sendFetch?: (url: string, init: { method: string; headers: Record<string, string>; body: string; keepalive: boolean }) => Promise<FetchLikeResponse>;
 }
 
@@ -133,7 +136,10 @@ export async function postAnalyticsEvent(
   payload: AnalyticsEventPayload | null,
   transport?: AnalyticsTransport,
 ): Promise<boolean> {
-  if (!payload) return false;
+  // The static Cloudflare Pages build has no analytics backend, so skip the
+  // POST entirely instead of emitting failed network requests in the console.
+  const staticMode = transport?.isStatic?.() ?? IS_STATIC_DATA;
+  if (!payload || staticMode) return false;
 
   const isOnline = transport?.isOnline ?? (() => (typeof navigator !== 'undefined' ? navigator.onLine !== false : false));
   if (!isOnline()) return false;

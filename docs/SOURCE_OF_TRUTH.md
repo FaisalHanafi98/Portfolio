@@ -24,9 +24,9 @@ with executable files, the executable files take precedence.
 ## Deployment
 
 - Production is a static Vite build hosted on Cloudflare Pages (free plan).
-- Read-only API data is snapshotted into `frontend/public/api/v1` by
+- Read-only API data is snapshotted into `frontend/src/api/snapshots/v1` by
   `frontend/scripts/snapshot-api.mjs`; the static build (`npm run build:static`)
-  reads those `.json` paths through `.env.static`.
+  bundles those `.json` snapshots into the JavaScript output.
 - `frontend/public/_redirects` handles single-page-application deep links and
   `frontend/public/_headers` sets security and cache headers.
 - GitHub CI (`.github/workflows/ci.yml`) verifies backend, frontend and

@@ -129,3 +129,25 @@ test('postAnalyticsEvent reuses the exact eventId on transient retry and stays s
   assert.equal(offlineResult, false);
   assert.equal(calledWhenOffline, false);
 });
+
+test('postAnalyticsEvent skips the network request entirely in static hosting mode', async () => {
+  const payload = buildAnalyticsPayload({
+    eventName: 'page_view',
+    projectSlug: '__site__',
+    sectionKey: 'hero',
+  });
+  assert.ok(payload);
+
+  let called = false;
+  const result = await postAnalyticsEvent(payload, {
+    isOnline: () => true,
+    isStatic: () => true,
+    sendFetch: async () => {
+      called = true;
+      return { ok: false, status: 500 };
+    },
+  });
+
+  assert.equal(result, false);
+  assert.equal(called, false);
+});

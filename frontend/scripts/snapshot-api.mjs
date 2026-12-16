@@ -5,16 +5,17 @@
 //   node scripts/snapshot-api.mjs
 //   node scripts/snapshot-api.mjs http://localhost:8081/api/v1
 //
-// Writes frontend/public/api/v1/{health,status,projects,skills,experience}.json,
-// projects/<slug>.json and analytics/summary.json. Production builds read these
-// snapshots (see src/api/client.ts) so the site runs without a server.
+// Writes frontend/src/api/snapshots/v1/{health,status,projects,skills,experience}.json,
+// projects/<slug>.json and analytics/summary.json. The static Cloudflare build
+// bundles these snapshots into the JavaScript output (see src/api/client.ts) so
+// the site runs without a server or any /api network requests.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const base = (process.argv[2] || 'http://localhost:8081/api/v1').replace(/\/$/, '');
-const outDir = resolve(process.argv[3] || join(here, '..', 'public', 'api', 'v1'));
+const outDir = resolve(process.argv[3] || join(here, '..', 'src', 'api', 'snapshots', 'v1'));
 
 async function get(path) {
   const response = await fetch(`${base}${path}`, { headers: { Accept: 'application/json' } });
