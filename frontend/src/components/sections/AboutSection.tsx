@@ -79,7 +79,7 @@ const storySlides: StorySlide[] = [
     title: 'Automate Under Real-World Constraints',
     subtitle: 'ASE Electronics Semiconductor Test Operations',
     story:
-      'On ASE’s cleanroom test floor in Penang, strict security meant we couldn’t install external libraries or query databases directly — yet staff spent 45 minutes manually compiling remnant buffer reports and tracking 400+ electrical testers.',
+      'On ASE’s cleanroom test floor in Penang, strict security meant we couldn’t install external libraries or query databases directly — yet staff still compiled remnant buffer reports by hand and tracked 400+ electrical testers across spreadsheets.',
     processStep: 'Step 4: Deliver With Zero Extra Dependencies',
     processDetail:
       'Working strictly with installed Excel, 64-bit VBA7, native Win32 APIs, and SECS/GEM equipment signals, I automated legacy query clients, reconciled 400+ testers, and supported equipment state/downtime tracking.',
@@ -168,7 +168,7 @@ export default function AboutSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-blue bg-blue/10 px-3 py-1 rounded-full mb-3">
-              <span>01 / Story &amp; Engineering Process</span>
+              <span>03 / Story &amp; Engineering Process</span>
             </div>
             <div>
               <motion.h2

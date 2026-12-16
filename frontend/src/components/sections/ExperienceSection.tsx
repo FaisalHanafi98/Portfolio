@@ -24,7 +24,7 @@ export default function ExperienceSection() {
       <div className="max-w-4xl mx-auto">
         <div className="mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-green bg-green/10 px-3 py-1 rounded-full mb-3">
-            <span>04 / Career &amp; Education</span>
+            <span>02 / Career &amp; Education</span>
           </div>
           <div>
             <motion.h2
@@ -52,8 +52,12 @@ export default function ExperienceSection() {
 
 function ExperienceTimeline({ experiences }: { experiences: Experience[] }) {
   const [selectedId, setSelectedId] = useState<number>();
-  const activeExperience = experiences.find((experience) => experience.id === selectedId)
+  // Lead with Accenture (recent enterprise software work); fall back to the
+  // first listed role when no Accenture entry is present.
+  const defaultExperience = experiences.find((experience) => /accenture/i.test(experience.company))
     ?? experiences[0];
+  const activeExperience = experiences.find((experience) => experience.id === selectedId)
+    ?? defaultExperience;
 
   return (
     <div className="flex flex-col md:flex-row gap-8">

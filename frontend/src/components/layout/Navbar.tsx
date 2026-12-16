@@ -8,13 +8,10 @@ const navLinks = [
   { name: 'Projects', href: '/#projects', isRoute: false },
   { name: 'Skills', href: '/#skills', isRoute: false },
   { name: 'Experience', href: '/#experience', isRoute: false },
-  { name: 'Status', href: '/status', isRoute: true },
   { name: 'Contact', href: '/#contact', isRoute: false },
 ];
 
-const resumeSubject = encodeURIComponent('Resume Request — Faisal Hanafi');
-const resumeHref = import.meta.env.VITE_RESUME_URL || `mailto:faisalhanafi.dev@gmail.com?subject=${resumeSubject}`;
-const hasBundledResume = Boolean(import.meta.env.VITE_RESUME_URL);
+const resumeHref = '/Faisal_Hanafi_Resume.pdf';
 
 const desktopBreakpoint = '(min-width: 768px)'; // Tailwind's md breakpoint
 
@@ -100,13 +97,12 @@ export default function Navbar() {
 
             <a
               href={resumeHref}
-              target={hasBundledResume ? '_blank' : undefined}
-              rel={hasBundledResume ? 'noopener noreferrer' : undefined}
-              aria-label={hasBundledResume ? 'Open resume PDF' : 'Request resume PDF via email'}
-              title={hasBundledResume ? 'Open resume PDF' : 'Resume PDF available upon request via email'}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open resume PDF in a new tab"
               className="btn-primary"
             >
-              {hasBundledResume ? 'Resume' : 'Request Resume'}
+              Resume
             </a>
           </div>
 
@@ -179,14 +175,13 @@ export default function Navbar() {
                   <li className="pt-2 w-full text-center">
                     <a
                       href={resumeHref}
-                      target={hasBundledResume ? '_blank' : undefined}
-                      rel={hasBundledResume ? 'noopener noreferrer' : undefined}
-                      aria-label={hasBundledResume ? 'Open resume PDF' : 'Request resume PDF via email'}
-                      title={hasBundledResume ? 'Open resume PDF' : 'Resume PDF available upon request via email'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open resume PDF in a new tab"
                       className="btn-primary inline-flex items-center justify-center min-h-[44px] px-8"
                       onClick={handleNavClick}
                     >
-                      {hasBundledResume ? 'Resume' : 'Request Resume'}
+                      Resume
                     </a>
                   </li>
                 </ul>

@@ -2,8 +2,6 @@ import { ReactNode } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import SocialSidebar from './SocialSidebar';
-import EmailSidebar from './EmailSidebar';
 
 interface LayoutProps {
   children: ReactNode;
@@ -21,8 +19,6 @@ export default function Layout({ children }: LayoutProps) {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col grain-overlay paper-texture overflow-x-clip">
         <Navbar />
-        <SocialSidebar />
-        <EmailSidebar />
         <main className="flex-1 min-w-0">{children}</main>
         <Footer />
       </div>

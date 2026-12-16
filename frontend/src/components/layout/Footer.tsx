@@ -35,12 +35,12 @@ export default function Footer() {
   return (
     <footer className="py-12 px-6 border-t border-cream-darker/50">
       <div className="max-w-6xl mx-auto">
-        {/* Social links - visible on mobile, hidden on desktop (shown in fixed sidebar) */}
+        {/* Social links - visible on mobile and desktop (Hero also has direct links) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex justify-center gap-6 mb-6 md:hidden"
+          className="flex justify-center gap-6 mb-6"
         >
           {socialLinks.map((link) => (
             <a
@@ -65,7 +65,7 @@ export default function Footer() {
           >
             <p className="font-hand text-lg">Designed &amp; Built by Faisal</p>
             <p className="text-xs mt-1 font-mono text-charcoal-light">
-              Spring Boot + React + TypeScript
+              React + TypeScript
             </p>
           </a>
           <div className="flex flex-wrap items-center justify-center gap-2">

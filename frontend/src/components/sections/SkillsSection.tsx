@@ -30,7 +30,7 @@ export default function SkillsSection() {
       <div className="max-w-4xl mx-auto">
         <div className="mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-purple bg-purple/10 px-3 py-1 rounded-full mb-3">
-            <span>03 / Technical Stack</span>
+            <span>04 / Technical Stack</span>
           </div>
           <div>
             <motion.h2

@@ -38,9 +38,9 @@ test.beforeAll(async ({ request }) => {
   }, { message: 'Start the local backend before running status browser tests', timeout: 30_000 }).toBe(true);
 });
 
-test('visitors open System Status from primary navigation and return cleanly', async ({ page }) => {
+test('visitors open System Status from the footer and return cleanly', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Status', exact: true }).click();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'System Status', exact: true }).click();
   await expect(page).toHaveURL('/status');
   await expect(page.getByRole('heading', { level: 1, name: 'System Status' })).toBeVisible();
   await expect(

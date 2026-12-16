@@ -26,10 +26,10 @@ export default function HomePage() {
       exit="exit"
     >
       <HeroSection />
-      <AboutSection />
       <ProjectsSection />
-      <SkillsSection />
       <ExperienceSection />
+      <AboutSection />
+      <SkillsSection />
       <ContactSection />
     </motion.div>
   );

@@ -22,7 +22,7 @@ export default function ProjectsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-pink bg-pink/10 px-3 py-1 rounded-full mb-3">
-              <span>02 / Business Impact &amp; Case Studies</span>
+              <span>01 / Business Impact &amp; Case Studies</span>
             </div>
             <div>
               <motion.h2

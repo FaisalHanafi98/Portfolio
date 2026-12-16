@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { after, test } from 'node:test';
 import { AxiosError } from 'axios';
 import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -56,13 +57,24 @@ function httpError(status) {
   return new AxiosError('Fixture response', undefined, undefined, undefined, { status });
 }
 
-test('the mobile navigation button exposes the collapsed state, identifies its panel, and provides a safe resume request link when no PDF is bundled', () => {
+test('the navigation keeps the mobile menu contract, links Resume to the bundled PDF, and omits Status', () => {
   const html = renderRoute('/', '/', Navbar, []);
 
   assert.match(html, /<button[^>]+aria-controls="mobile-navigation"[^>]+aria-expanded="false"/);
   assert.match(html, /id="mobile-navigation"/);
-  assert.match(html, /href="mailto:faisalhanafi\.dev@gmail\.com\?subject=Resume%20Request[^"]*"[^>]*>Request Resume/);
-  assert.doesNotMatch(html, /href="\/resume\.pdf"/);
+  assert.match(html, /<a[^>]+href="\/Faisal_Hanafi_Resume\.pdf"[^>]+target="_blank"[^>]+rel="noopener noreferrer"[^>]*>Resume/);
+  assert.doesNotMatch(html, /mailto:/);
+  assert.doesNotMatch(html, /Request Resume/);
+  assert.doesNotMatch(html, />Status</);
+  assert.doesNotMatch(html, /href="\/status"/);
+});
+
+test('the bundled resume PDF is shipped as a non-trivial static asset', () => {
+  const resumePath = new URL('../public/Faisal_Hanafi_Resume.pdf', import.meta.url);
+  assert.ok(existsSync(resumePath), 'Expected public/Faisal_Hanafi_Resume.pdf');
+  const bytes = readFileSync(resumePath);
+  assert.equal(bytes.subarray(0, 5).toString('ascii'), '%PDF-');
+  assert.ok(bytes.length > 20_000, 'Expected a complete résumé PDF, not a placeholder');
 });
 
 test('case-study detail renders structured section labels for problem, solution, architecture, and constraints', () => {
@@ -84,7 +96,22 @@ test('case-study detail renders structured section labels for problem, solution,
   assert.match(html, /05 \/ Operational Reality &amp; Outcome/);
 });
 
-test('experience exposes the selected company and its matching role', () => {
+test('experience defaults to Accenture when present and exposes its matching role', () => {
+  const companies = [
+    { id: 42, company: 'First company', role: 'First role', startDate: '2020-01-01', highlights: [] },
+    { id: 17, company: 'Second company', role: 'Second role', startDate: '2021-01-01', highlights: [] },
+    { id: 99, company: 'Accenture Technology Malaysia', role: 'Associate Software Engineer', startDate: '2024-01-01', highlights: [] },
+  ];
+  const html = renderHome([[['experience'], { status: 'success', data: companies }]]);
+
+  assert.match(html, /aria-pressed="true"[^>]*>Accenture Technology Malaysia/);
+  assert.match(html, /aria-pressed="false"[^>]*>First company/);
+  assert.match(html, /aria-pressed="false"[^>]*>Second company/);
+  assert.match(html, /Associate Software Engineer/);
+  assert.doesNotMatch(html, /First role|Second role/);
+});
+
+test('experience falls back to the first listed role when Accenture is absent', () => {
   const companies = [
     { id: 42, company: 'First company', role: 'First role', startDate: '2020-01-01', highlights: [] },
     { id: 17, company: 'Second company', role: 'Second role', startDate: '2021-01-01', highlights: [] },
@@ -95,6 +122,44 @@ test('experience exposes the selected company and its matching role', () => {
   assert.match(html, /aria-pressed="false"[^>]*>Second company/);
   assert.match(html, /First role/);
   assert.doesNotMatch(html, /Second role/);
+});
+
+test('the home page leads with projects and experience before the story, skills, and contact', () => {
+  const html = renderHome([]);
+  const order = ['id="intro"', 'id="projects"', 'id="experience"', 'id="about"', 'id="skills"', 'id="contact"']
+    .map((marker) => {
+      const index = html.indexOf(marker);
+      assert.ok(index >= 0, `Expected ${marker} on the home page`);
+      return index;
+    });
+
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+});
+
+test('static experience snapshots scrub client and internal names plus retired metrics', () => {
+  const experiencePath = new URL('../src/api/snapshots/v1/experience.json', import.meta.url);
+  const raw = readFileSync(experiencePath, 'utf8');
+  const experience = JSON.parse(raw);
+
+  assert.ok(Array.isArray(experience.data));
+  for (const term of [
+    'Halliburton',
+    'EnQuest',
+    'WORA',
+    'DROID',
+    'WEQR',
+    'FwQuery',
+    'Bei Bei',
+    'T650',
+    '~45 min',
+    '45 minutes',
+    '~120',
+    '120 binning',
+  ]) {
+    assert.ok(!raw.toLowerCase().includes(term.toLowerCase()), `Snapshot must not contain ${term}`);
+  }
+  assert.ok(experience.data.some((entry) => /oilfield-services client/i.test(entry.highlights.join(' '))));
+  assert.ok(experience.data.some((entry) => /legacy MES desktop client/i.test(entry.highlights.join(' '))));
 });
 
 test('project detail does not pair a project with another project’s screenshot', () => {

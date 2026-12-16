@@ -350,8 +350,8 @@ public class DataSeeder implements CommandLineRunner {
         ase.setEndDate(LocalDate.of(2026, 10, 14));
         ase.setDescription("Built zero-additional-dependency reporting automations, reconciled physical-to-digital tester inventories, and supported equipment-data integration on restricted semiconductor cleanroom workstations.");
         ase.setHighlights(List.of(
-                "Automated legacy query client (FwQuery.exe / Bei Bei) extraction using installed Excel, 64-bit VBA7, and native Win32 APIs — cutting T650* remnant buffer reporting time by an estimated 88.5% (~45 min manual work to ~28 sec in trial comparisons) and reducing navigation from 35+ keystrokes to 6",
-                "Engineered multi-source Overview reporting (Daily WIP, Finished Goods, Test Front End) stamping ~120 binning rows in under 15 seconds, and redesigned 4-shift output tracking separating Wafer Sort and Final Test plans",
+                "Automated legacy MES desktop client extraction using installed Excel, 64-bit VBA7, and native Win32 APIs — cutting remnant buffer reporting time by an estimated 88.5% and reducing navigation from 35+ keystrokes to 6",
+                "Engineered multi-source Overview reporting (Daily WIP, Finished Goods, Test Front End) and redesigned 4-shift output tracking separating Wafer Sort and Final Test plans",
                 "Reconciled physical and spreadsheet records across 400+ semiconductor electrical testers (Advantest, Chroma, Teradyne), resolving duplicate entries and shared-customer allocations",
                 "Contributed to SECS/GEM-related integration connecting legacy software with newer testers and handlers to support sensor-derived production output, operating state, and downtime tracking"
         ));
@@ -380,9 +380,9 @@ public class DataSeeder implements CommandLineRunner {
         aem.setEndDate(LocalDate.of(2024, 2, 2));
         aem.setDescription("Executed industrial data extraction, multi-template profiling, formatting-aware transformation, and before-and-after migration reconciliation for petroleum engineering engagements.");
         aem.setHighlights(List.of(
-                "Contributed to a Halliburton risk-assessment ETL engagement: profiled a 5,687-sheet Excel corpus, selected 697 relevant reports across 43 distinct templates, and standardized output into a 37-column dataframe using R, Python, and regex — helping the team deliver two weeks ahead of schedule",
+                "Contributed to an oilfield-services risk-assessment ETL engagement: profiled a 5,687-sheet Excel corpus, selected 697 relevant reports across 43 distinct templates, and standardized output into a 37-column dataframe using R, Python, and regex — helping the team deliver two weeks ahead of schedule",
                 "Implemented formatting-aware extraction to detect and exclude superseded strikethrough text, followed by field-level QA/QC and anomaly inspection",
-                "Onboarded wellbore auxiliary schematics into WORA 7 (DROID 2.0 / WEQR) for pre-UAT validation, reconciled before-and-after database migration datasets, and supported EnQuest well-barrier and workover Master Production Mapping (MPM)"
+                "Onboarded wellbore auxiliary schematics into a legacy engineering application's buffer staging area for pre-UAT validation, reconciled before-and-after database migration datasets, and supported an oilfield-services client's well-barrier and workover Master Production Mapping (MPM)"
         ));
         aem.setDisplayOrder(3);
 
